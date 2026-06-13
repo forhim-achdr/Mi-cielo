@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Mas Andra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(180deg,#080b1d,#111633,#1f2757);
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* Bintang */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.2;
+    }
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:4rem;
+}
+
+.hero p{
+    margin-top:15px;
+    opacity:.8;
+}
+
+.open-btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#ff4f8b;
+    font-weight:bold;
+    font-size:1rem;
+}
+
+/* Envelope - YANG SUDAH DIPERBAIKI */
+
+.envelope-section{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+}
+
+.envelope{
+    width:300px;
+    height:200px;
+    position:relative;
+    cursor:pointer;
+    perspective:1000px;
+}
+
+.envelope-body{
+    width:100%;
+    height:100%;
+    background:#ff6b9d;
+    border-radius:10px;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* Bagian dalam amplop */
+.envelope-inner{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e85a8a;
+    border-radius:10px;
+    top:0;
+    left:0;
+}
+
+/* Flap atas amplop (bagian penutup) */
+.envelope-top{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff8db3;
+    clip-path:polygon(0 0, 50% 55%, 100% 0);
+    transform-origin:top;
+    transition:all 1s ease;
+    z-index:3;
+    backface-visibility:hidden;
+}
+
+.envelope.open .envelope-top{
+    transform:rotateX(180deg);
+}
+
+/* Flap dalam (terlihat saat terbuka) */
+.envelope-flap-inner{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff9ec0;
+    clip-path:polygon(0 100%, 50% 45%, 100% 100%);
+    transform-origin:bottom;
+    z-index:2;
+    opacity:0;
+    transition:opacity 0.5s 0.3s;
+}
+
+.envelope.open .envelope-flap-inner{
+    opacity:1;
+}
+
+/* Letter */
+
+.letter{
+    display:none;
+    max-width:850px;
+    margin:auto;
+    padding:25px;
+}
+
+.photo{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    display:block;
+    margin:auto;
+    box-shadow:0 0 25px rgba(255,255,255,.4);
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    text-align:center;
+    margin-top:20px;
+    font-size:3rem;
+}
+
+.card{
+    margin-top:30px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:30px;
+    line-height:2;
+}
+
+.countdown{
+    text-align:center;
+    margin-top:30px;
+    font-size:1.2rem;
+}
+
+.secret-btn{
+    margin-top:25px;
+    padding:15px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4f8b;
+    color:white;
+    cursor:pointer;
+}
+
+.secret{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+    font-size:1.1rem;
+}
+
+
+
+.gallery{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+
+
+.heart{
+    position:fixed;
+    color:#ff8db3;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Musik -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Bintang -->
+<div class="stars" id="stars"></div>
+
+<section class="hero" id="hero">
+    <h1>To Mas Andra</h1>
+
+    <p>
+        Sebelum mas memulai perjalanan baru mas di sana, <br>
+        dede mau ngasih sesuatu buat mas😉
+    </p>
+
+    <button class="open-btn" onclick="showEnvelope()">
+        Buka Surat 
+    </button>
+</section>
+
+<section class="envelope-section" id="envelopeSection">
+
+    <h2>DORAAA meninggalkan surat untuk mas andraa</h2>
+
+    <br>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <!-- Bagian dalam (warna lebih gelap) -->
+        <div class="envelope-inner"></div>
+        
+        <!-- Flap dalam (terlihat saat terbuka) -->
+        <div class="envelope-flap-inner"></div>
+        
+        <!-- Flap atas amplop (bagian penutup) -->
+        <div class="envelope-top"></div>
+    </div>
+
+    <p style="margin-top:20px;">
+        Klik amplop untuk membuka surat
+    </p>
+
+</section>
+
+<div class="letter" id="letter">
+
+    
+    <img src="draa.jpeg" class="photo">
+
+    <h1 class="title">
+        My Unlimited Patience Edition
+    </h1>
+
+    <div class="card">
+
+        Haii Mas Andraa Sayangg,
+
+        <br><br>
+
+        Mungkin setelah mas baca ini,
+        mas bakal kangen sama dede 😁 tapi mas,
+        sampai kapanpun dede selalu sayang mas.
+        Dede tau bukan hal yang mudah
+
+        beberapa jam, minggu hingga bulan, 
+        pasti ada saat di mana mas rindu dede,
+        pasti ada saat di mana mas rindu rumah,
+        pasti ada saat di mana mas rindu keluarga,
+        pasti ada saat di mana mas ingin menyerah.
+
+        <br><br>
+
+        tapi dede mau mas mengingat satu hal:
+
+        <br><br>
+
+        u've made me so proud <br>
+
+        bangga karena mas berani mengejar cita-cita mas,
+        bangga karena mas terus berjuang meskipun jalannya berat.
+
+        <br><br>
+
+        Selama tiga bulan nanti,
+        mungkin nda ada pesan dari dede <br>
+        nda ada call, sleep call, vidcall <br>
+        nda ada cerita dari dede.
+
+        <br><br>
+
+        tapi percaya ia mas,
+
+        nda ada satu hari pun
+        di mana dede nda berhenti mendoakan mas.
+
+        <br><br>
+
+        fokus dengan pendidikan dan cita-cita mas,
+
+        jangan khawatir tentang dede.
+
+        dede bakal tetap di sini.
+
+        menunggu mas pulang dengan keberhasilan mas
+
+        sampai di hari dede bisa dapet kabar mas lagi.
+
+        <br><br>
+
+        dede sayang mas
+
+        hari ini,
+
+        besok ,
+
+        dan sampai mas kembali.
+
+        🤍
+
+    </div>
+
+    <div class="countdown">
+        <h2 id="countdown"></h2>
+    </div>
+
+    <center>
+        <button class="secret-btn" onclick="secretMessage()">
+            Buka Lagi
+        </button>
+    </center>
+
+    <div class="secret" id="secret">
+        kalau mas kangen sama dede, <br>
+        dede juga kangen banget sama mas 
+        di waktu yang sama💗
+    </div>
+
+    
+    <div class="gallery">
+
+        <img src="images/foto1.jpeg" alt="Foto">
+        <img src="images/foto2.jpeg" alt="Foto">
+        <img src="images/foto3.jpeg" alt="Foto">
+    
+
+    </div>
+
+</div>
+
+<script>
+
+/* Bintang */
+
+for(let i=0;i<150;i++){
+
+    let star=document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*2+"s";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+function showEnvelope(){
+    document.getElementById("hero").style.display="none";
+    document.getElementById("envelopeSection").style.display="flex";
+}
+
+function openLetter(){
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(()=>{
+        document.getElementById("envelopeSection").style.display="none";
+        document.getElementById("letter").style.display="block";
+    },1200);
+}
+
+function secretMessage(){
+    document.getElementById("secret").style.display="block";
+}
+
+
+
+const targetDate = new Date("2026-09-13");
+
+function updateCountdown(){
+
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if(diff <= 0){
+
+        document.getElementById("countdown").innerHTML =
+        "akhirnya mas kembali 😍";
+
+        return;
+    }
+
+    const days = Math.floor(diff/(1000*60*60*24));
+
+    document.getElementById("countdown").innerHTML =
+    `Menuju hari kita bertemu lagi: ${days} hari 🤍`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Hati Jatuh */
+
+setInterval(()=>{
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+},400);
+
+</script>
+
+</body>
+</html>
